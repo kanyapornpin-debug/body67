@@ -1,0 +1,784 @@
+/* ==========================================================
+   Body Scent — style.css
+   Premium · minimal · quiet luxury
+   ========================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&family=Noto+Serif+Thai:wght@300;400;500;600&family=Noto+Sans+Thai:wght@300;400;500&display=swap");
+
+/* ---------- Tokens ---------- */
+:root {
+  /* Base palette */
+  --white: #fdfcfa;
+  --cream: #f6f1e7;
+  --sand: #e9dfcd;
+  --beige-deep: #b9a487;
+  --ink: #2b2620;
+  --ink-soft: #5d544a;
+
+  /* Accent: soft gold / bronze */
+  --gold: #b08d57;
+  --gold-deep: #8c6d3f;
+  --gold-soft: #d9c49b;
+
+  /* Lines */
+  --line: rgba(43, 38, 32, 0.22);
+  --line-soft: rgba(43, 38, 32, 0.12);
+
+  /* Mood accents — tiny touches only */
+  --mood-fresh: #3f5f4a;
+  --mood-sweet: #7a5a8c;
+  --mood-confident: #44525f;
+  --mood-romance: #b86a6a;
+
+  /* Type */
+  --font-serif: "Cormorant Garamond", "Noto Serif Thai", Georgia, "Times New Roman", serif;
+  --font-sans: "Jost", "Noto Sans Thai", "Helvetica Neue", Arial, sans-serif;
+
+  /* Spacing scale */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-6: 6rem;
+  --space-7: 9rem;
+
+  --container: 1120px;
+  --radius: 2px;
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 1rem;
+  line-height: 1.85;
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+button { font: inherit; color: inherit; }
+
+/* ---------- Typography ---------- */
+h1, h2, h3, h4 {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-serif);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+
+h1 { font-size: clamp(2.4rem, 5.5vw, 4.2rem); font-weight: 400; line-height: 1.15; }
+h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-weight: 400; }
+h3 { font-size: 1.35rem; }
+h4 { font-size: 1.1rem; }
+
+p {
+  margin: 0 0 var(--space-3);
+  max-width: 62ch;
+  color: var(--ink-soft);
+}
+
+.lead {
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+  line-height: 1.8;
+  color: var(--ink-soft);
+}
+
+.price {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.muted { color: var(--beige-deep); }
+
+::selection { background: var(--gold-soft); color: var(--ink); }
+
+/* ---------- Layout ---------- */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--space-3);
+}
+
+.section {
+  padding-block: var(--space-6);
+}
+
+.section--cream { background: var(--cream); }
+.section--sand { background: var(--sand); }
+
+.section-head {
+  margin-bottom: var(--space-5);
+  max-width: 40rem;
+}
+
+.section-head--center {
+  margin-inline: auto;
+  text-align: center;
+}
+.section-head--center p { margin-inline: auto; }
+
+/* Thin gold rule used as a quiet divider */
+.rule {
+  width: 3rem;
+  height: 1px;
+  margin: var(--space-3) 0;
+  border: 0;
+  background: var(--gold);
+}
+.section-head--center .rule { margin-inline: auto; }
+
+hr.divider {
+  border: 0;
+  border-top: 1px solid var(--line-soft);
+  margin: var(--space-5) 0;
+}
+
+/* ---------- Header / Nav ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(253, 252, 250, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-2);
+}
+
+.brand {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.nav a {
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  padding-block: 0.25rem;
+  border-bottom: 1px solid transparent;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.nav a:hover,
+.nav a[aria-current="page"] {
+  color: var(--ink);
+  border-bottom-color: var(--gold);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.85rem 2.25rem;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.btn:hover {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.btn--solid {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.btn--solid:hover {
+  background: var(--gold-deep);
+  border-color: var(--gold-deep);
+  color: var(--white);
+}
+
+.btn--gold {
+  border-color: var(--gold);
+  color: var(--gold-deep);
+}
+
+.btn--gold:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--white);
+}
+
+.btn--small {
+  padding: 0.55rem 1.4rem;
+  font-size: 0.875rem;
+}
+
+.btn--block { display: block; width: 100%; }
+
+.link-line {
+  display: inline-block;
+  padding-bottom: 0.15rem;
+  border-bottom: 1px solid var(--gold);
+  transition: color 0.25s ease;
+}
+.link-line:hover { color: var(--gold-deep); }
+
+/* ---------- Hero ---------- */
+.hero {
+  padding-block: var(--space-7) var(--space-6);
+  background: var(--cream);
+}
+
+.hero .container {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: var(--space-5);
+  align-items: center;
+}
+
+.hero h1 { margin-bottom: var(--space-3); }
+.hero .lead { margin-bottom: var(--space-4); }
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.hero-media {
+  border: 1px solid var(--line-soft);
+  padding: var(--space-2);
+  background: var(--white);
+}
+
+.hero-media img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+/* ---------- Mood marker (small touches only) ---------- */
+[data-mood] { --mood: var(--gold); }
+[data-mood="fresh"] { --mood: var(--mood-fresh); }
+[data-mood="sweet"] { --mood: var(--mood-sweet); }
+[data-mood="confident"] { --mood: var(--mood-confident); }
+[data-mood="romance"] { --mood: var(--mood-romance); }
+
+/* small dot — use as <span class="mood-dot"></span> inside a [data-mood] element */
+.mood-dot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.6rem;
+  border-radius: 50%;
+  background: var(--mood);
+  vertical-align: middle;
+}
+
+/* short colored line under a heading — use class on a heading inside [data-mood] */
+.mood-underline {
+  position: relative;
+  padding-bottom: var(--space-2);
+}
+.mood-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 2rem;
+  height: 2px;
+  background: var(--mood);
+}
+.section-head--center .mood-underline::after,
+.text-center .mood-underline::after {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.text-center { text-align: center; }
+
+/* ---------- Mood filter ---------- */
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+
+.filter button {
+  padding: 0.5rem 1.4rem;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+}
+
+.filter button:hover { border-color: var(--ink); color: var(--ink); }
+
+.filter button[aria-pressed="true"],
+.filter button.is-active {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--cream);
+}
+
+/* ---------- Product grid & card ---------- */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-5) var(--space-4);
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border: 1px solid var(--line-soft);
+  transition: border-color 0.3s ease;
+}
+
+.product-card:hover { border-color: var(--gold); }
+
+.product-card__image {
+  background: var(--cream);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.product-card__image img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.product-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: var(--space-3);
+}
+
+.product-card__meta {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--space-1);
+  font-size: 0.85rem;
+  color: var(--beige-deep);
+}
+
+.product-card__title {
+  margin-bottom: var(--space-1);
+  font-size: 1.25rem;
+}
+
+.product-card__desc {
+  flex: 1;
+  margin-bottom: var(--space-3);
+  font-size: 0.92rem;
+  line-height: 1.75;
+}
+
+.product-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--line-soft);
+}
+
+/* ---------- Generic feature / info blocks ---------- */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-5) var(--space-4);
+}
+
+.feature {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+}
+
+.feature p { font-size: 0.95rem; margin-bottom: 0; }
+
+/* two-column text + image */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5);
+  align-items: center;
+}
+
+/* ---------- Forms ---------- */
+label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 0.8rem 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  font: inherit;
+  color: var(--ink);
+  transition: border-color 0.25s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-bottom-color: var(--gold);
+}
+
+.field { margin-bottom: var(--space-3); }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  padding-block: var(--space-5) var(--space-4);
+  background: var(--ink);
+  color: var(--sand);
+  font-size: 0.9rem;
+}
+
+.site-footer a { color: var(--sand); transition: color 0.25s ease; }
+.site-footer a:hover { color: var(--gold-soft); }
+.site-footer p { color: var(--beige-deep); }
+.site-footer .brand { color: var(--cream); }
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.footer-bottom {
+  padding-top: var(--space-3);
+  border-top: 1px solid rgba(233, 223, 205, 0.18);
+  font-size: 0.82rem;
+  color: var(--beige-deep);
+}
+
+/* ---------- Accessibility ---------- */
+:focus-visible {
+  outline: 1px solid var(--gold-deep);
+  outline-offset: 4px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .section { padding-block: var(--space-5); }
+
+  .hero { padding-block: var(--space-6) var(--space-5); }
+  .hero .container,
+  .split {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-grid > :first-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 600px) {
+  :root { --space-6: 4rem; --space-7: 5rem; }
+
+  .container { padding-inline: var(--space-2); }
+
+  .site-header .container { flex-wrap: wrap; justify-content: center; }
+  .nav { gap: var(--space-3); }
+
+  .section-head { margin-bottom: var(--space-4); }
+
+  .product-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .hero-actions .btn { width: 100%; }
+
+  .footer-grid { grid-template-columns: 1fr; }
+}
+
+
+/* ==========================================================
+   Page additions — index.html / product.html
+   ========================================================== */
+
+/* ภาษาไทยต้องการ line-height สูงกว่าเพื่อไม่ให้สระและวรรณยุกต์ชนกัน */
+h1 { line-height: 1.4; }
+h2 { line-height: 1.4; }
+h3 { line-height: 1.5; }
+
+/* ---------- Hero เต็มจอ ---------- */
+.hero--full {
+  display: flex;
+  align-items: center;
+  min-height: calc(100vh - 5rem);
+  min-height: calc(100svh - 5rem);
+  padding-block: var(--space-6);
+}
+
+.hero--full .container {
+  display: block;
+  max-width: 54rem;
+  text-align: center;
+}
+
+.hero--full h1 {
+  font-size: clamp(1.9rem, 4.4vw, 3.3rem);
+  line-height: 1.5;
+  text-wrap: balance;
+  margin-bottom: 0;
+}
+
+.hero--full .rule {
+  margin: var(--space-4) auto;
+}
+
+.hero--full .hero-actions {
+  justify-content: center;
+}
+
+/* ---------- Mood cards ---------- */
+.mood-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-3);
+}
+
+.mood-card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-4) var(--space-3);
+  background: var(--cream);
+  border: 1px solid var(--line-soft);
+  transition: border-color 0.3s ease;
+}
+
+.mood-card:hover,
+.mood-card:focus-visible {
+  border-color: var(--gold);
+}
+
+/* ไอคอนวงกลมเส้นบาง สีของ mood แตะแค่ขอบและจุดกลาง */
+.mood-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: var(--space-3);
+  border: 1px solid var(--mood);
+  border-radius: 50%;
+}
+
+.mood-icon::after {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--mood);
+}
+
+.mood-card h3 { margin-bottom: var(--space-2); }
+
+.mood-card__traits {
+  margin-bottom: var(--space-2);
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+
+.mood-card__desc {
+  flex: 1;
+  margin-bottom: var(--space-3);
+  font-size: 0.92rem;
+  line-height: 1.8;
+}
+
+.mood-card .link-line {
+  align-self: flex-start;
+  font-size: 0.92rem;
+}
+
+/* ---------- หัวข้อหน้า (product.html) ---------- */
+.page-head {
+  padding-block: var(--space-6) var(--space-5);
+  background: var(--cream);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.page-head h1 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: var(--space-2); }
+.page-head p { margin-bottom: 0; }
+
+/* ---------- Footer เพิ่มเติม ---------- */
+.site-footer h4 {
+  margin-bottom: var(--space-2);
+  font-size: 1.05rem;
+  color: var(--cream);
+}
+
+.site-footer li + li { margin-top: 0.5rem; }
+.site-footer .brand { display: inline-block; margin-bottom: var(--space-2); }
+
+@media (max-width: 900px) {
+  .mood-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .mood-grid { grid-template-columns: 1fr; }
+  .page-head { padding-block: var(--space-5) var(--space-4); }
+}
+
+
+/* ==========================================================
+   Page additions — order / thankyou / admin
+   ========================================================== */
+
+/* ให้ footer อยู่ล่างสุดเสมอแม้เนื้อหาหน้าสั้น */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+main { flex: 1; }
+
+/* ---------- ฟอร์มสั่งซื้อ ---------- */
+.form-card {
+  max-width: 40rem;
+  margin-inline: auto;
+  padding: var(--space-5) var(--space-4);
+  background: var(--white);
+  border: 1px solid var(--line-soft);
+}
+
+.form-card .field:last-of-type { margin-bottom: var(--space-4); }
+
+.form-hint {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+  color: var(--beige-deep);
+}
+
+.form-hint a {
+  border-bottom: 1px solid var(--gold);
+}
+
+textarea { resize: vertical; min-height: 5.5rem; line-height: 1.7; }
+
+/* ---------- หน้าขอบคุณ ---------- */
+.thanks {
+  display: flex;
+  align-items: center;
+  min-height: 60vh;
+  padding-block: var(--space-6);
+  text-align: center;
+}
+
+.thanks p { margin-inline: auto; }
+.thanks .rule { margin: var(--space-3) auto var(--space-4); }
+
+/* ---------- ตารางรายการสั่งซื้อ (admin) ---------- */
+.table-wrap {
+  overflow-x: auto;
+  background: var(--white);
+  border: 1px solid var(--line-soft);
+}
+
+.orders-table {
+  width: 100%;
+  min-width: 56rem;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.orders-table th {
+  padding: 1rem;
+  background: var(--cream);
+  border-bottom: 1px solid var(--line);
+  font-weight: 500;
+  color: var(--ink);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.orders-table td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: top;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.orders-table tbody tr:last-child td { border-bottom: 0; }
+
+@media (max-width: 600px) {
+  .form-card { padding: var(--space-4) var(--space-3); }
+}
